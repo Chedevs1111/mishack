@@ -57,11 +57,36 @@ tr{display:block;padding:14px 0;border-top:1px solid rgb(188 193 199/.4)}th,td{d
 .cost{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,110px)}.cost strong{display:block;font-weight:600;font-stretch:112%;font-size:clamp(2.4rem,5vw,5rem);line-height:1.1;letter-spacing:-.02em}.cost div{padding-top:18px;border-top:4px solid var(--red)}.cost p{margin-top:10px}
 @media(max-width:900px){.trio,.cost{grid-template-columns:minmax(0,1fr)}.dev{min-height:9.5em}.mid{min-height:6.5em;padding:18px 0}.mid::before,.mid::after{left:50%;right:auto;top:0;width:4px;height:12px}.mid::after{top:auto;bottom:0}.mid[data-r=off]::after{background:repeating-linear-gradient(#8b9198 0 4px,transparent 4px 8px)}
 .can thead{display:none}.can td::before{content:attr(data-w) ": ";font-weight:600}}
-</style></head><body>
 
-<section class="title"><video autoplay muted loop playsinline poster="../steel/film/skyline.jpg" src="../steel/film/skyline.mp4"></video>
+/* Movement: pieces arrive when a slide opens. Without scripts, in print or with reduced motion, everything simply shows */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:20deg}
+.pix{display:flex;flex-wrap:wrap;gap:5px;min-height:24px;margin-top:auto}.pix i{width:30px;height:22px;border-radius:2px;background:linear-gradient(160deg,#8b9198 45%,#4b5057 46%)}
+.mid{justify-content:start;padding-bottom:64px}.mid::before,.mid::after{top:auto;bottom:34px;width:50%}.mid .hub{position:absolute;z-index:2;left:50%;bottom:23px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--red)}
+.pk{position:absolute;z-index:1;left:0;bottom:29px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;opacity:0}.pk.photo{width:26px;height:19px;margin-left:-13px;bottom:26px;border-radius:2px;background:linear-gradient(160deg,#d5d8dc 45%,#8b9198 46%)}
+.ring{position:absolute;z-index:-1;right:-8vw;top:50%;width:min(58vw,104vh);translate:0 -50%}.ring circle{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.72 1}.ring .tk{stroke:var(--bright);stroke-width:5;stroke-linecap:butt;stroke-dasharray:.16 .84;opacity:.55}
+@media(max-width:900px){.mid{padding:20px 0 20px 64px;text-align:left;justify-content:center}.mid::before,.mid::after,.mid[data-r=off]::after{left:24px;top:0;bottom:auto;width:4px;height:50%}.mid::after,.mid[data-r=off]::after{top:50%}.mid .hub{left:26px;top:50%;bottom:auto;margin-top:-13px}.pk,.pk.photo{left:26px;top:0;bottom:auto;margin-top:-8px}.pix i{width:24px;height:18px}.ring{width:120vw;right:-60vw;top:34%}}
+@media screen and (prefers-reduced-motion:no-preference){
+.js section>*,.js :is(.four li,.cost div,.dev,.mid,tr>*){transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js section:not(.in)>:not(video,.ring){opacity:0;transform:translateY(38px)}
+.js section:not(.in) tr>*{opacity:0;transform:translateX(-26px)}
+.js section:not(.in) .cost div{opacity:0;transform:translateY(46px)}
+.js section:not(.in) #do{opacity:0;transform:translateX(-70px)}.js section:not(.in) #ph{opacity:0;transform:translateX(70px)}.js section:not(.in) #db{opacity:0;transform:scale(.8)}
+.js .dev{transition:opacity .7s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),box-shadow .4s}
+.js .title h1 span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.js .title h1 b{display:block;font-weight:inherit;transition:transform 1.1s var(--ease) var(--d)}.js .title:not(.in) h1 b{transform:translateY(115%)}
+.js .title.in .ring .arc{animation:draw 2.4s .3s var(--ease) both}.js .title.in .ring .tk{animation:tick 2.8s .1s var(--ease) both}.js .title:not(.in) .ring{opacity:0}
+.js .route li>*{transition:opacity .6s,transform .8s var(--ease);transition-delay:calc(.45s + var(--k)*.38s)}.js section:not(.in) .route li>*{opacity:0;transform:translateY(24px)}
+.js .route li::after{transition:scale .5s cubic-bezier(.3,1.6,.5,1) calc(.35s + var(--k)*.38s)}.js section:not(.in) .route li::after{scale:0}
+.js .route li::before{transform-origin:0 0;transition:scale .4s linear calc(.45s + var(--k)*.38s)}.js section:not(.in) .route li::before{scale:0 1}
+.js .red{background:conic-gradient(from var(--turn) at 82% 30%,#cf1a22,#a90d14,#c9161e,#9d0b12,#cf1a22,#a60c13,#c5151d,#a10b12,#cf1a22);transition:--turn 2.6s var(--ease)}.js .red:not(.in){--turn:-90deg}
+.js .steel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.75) 50%,transparent 60%) 140% 0/250% 100% no-repeat}.js .steel.in::after{animation:sheen 1.8s .1s ease-out both}
+@keyframes draw{from{stroke-dasharray:0 1}}@keyframes tick{from{rotate:-70deg;opacity:0}}@keyframes sheen{to{background-position:-60% 0}}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:900px){.js section:not(.in) .route li::before{scale:1 0}.js section:not(.in) #do,.js section:not(.in) #ph{transform:translateY(40px)}}
+</style><script>document.documentElement.classList.add("js")</script></head><body>
+
+<section class="title"><video autoplay muted loop playsinline poster="../steel/film/skyline.jpg" src="../steel/film/skyline.mp4"></video><svg class="ring" viewBox="-110 -110 220 220" aria-hidden="true"><circle class="tk" r="104" pathLength="180"/><circle class="arc" r="92" pathLength="1" transform="rotate(150)"/></svg>
 <img src="../steel/steel/wordmark.webp" alt="Mishack Construction Projects" width="1395" height="318">
-<div><h1>One set of claims, on every device</h1><p class="lead" style="margin-top:24px">How the shared version of the claims system will work. This is a plan, and the shared part is not built yet.</p></div></section>
+<div><h1 aria-label="One set of claims, on every device"><span aria-hidden="true"><b style="--d:.15s">One set of claims,</b></span><span aria-hidden="true"><b style="--d:.3s">on every device</b></span></h1><p class="lead" style="margin-top:24px">How the shared version of the claims system will work. This is a plan, and the shared part is not built yet.</p></div></section>
 
 <section class="steel"><h2>What changes from the first version</h2>
 <table class="can"><thead><tr><th></th><th scope="col">First version, live now</th><th scope="col">Shared version</th></tr></thead><tbody>
@@ -70,7 +95,7 @@ tr{display:block;padding:14px 0;border-top:1px solid rgb(188 193 199/.4)}th,td{d
 
 <section class="walk" id="walk"><h2>Follow one job on two devices</h2>
 <div class="steps" role="group" aria-label="Steps in the example job"></div><h3 id="t" aria-live="polite"></h3>
-<div class="trio"><div class="dev" id="do"><h3>Office laptop</h3><p></p></div><div class="mid" id="db"><h3>Shared job record</h3><p></p></div><div class="dev" id="ph"><h3>Assessor&rsquo;s phone</h3><p></p></div></div>
+<div class="trio"><div class="dev" id="do"><h3>Office laptop</h3><p></p><div class="pix" aria-hidden="true"></div></div><div class="mid" id="db"><h3>Shared job record</h3><p></p><span class="hub" aria-hidden="true"></span></div><div class="dev" id="ph"><h3>Assessor&rsquo;s phone</h3><p></p><div class="pix" aria-hidden="true"></div></div></div>
 <p style="font-size:.85em;color:var(--steel)">An invented example.</p></section>
 
 <section class="steel"><h2>Each person sees only what their work needs</h2>
@@ -104,12 +129,29 @@ const S=[
 ["The signal drops on site","Waiting for the assessment.","Nothing new yet.","No signal. Twelve photos and your notes are safe on this phone.","x"],
 ["The signal returns","The assessment is in. The draft report is ready to check.","Notes and twelve photos saved.","Everything has uploaded.","op"],
 ["The office approves the report","Report approved. Ready to send to the insurer.","Approval saved with a name and a time.","This visit is finished.","op"]];
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,ease="cubic-bezier(.45,0,.2,1)";
+/* What travels at each step, from 0 (office) through .5 (job record) to 1 (phone) */
+const TRIP=[{way:[0,.5]},{way:[0,.5,.5,1]},{way:[1,.7,.76,.7,1],n:3,photo:1},{way:[1,.5,.5,0],n:12,photo:1},{way:[0,.5,.5,1]}];
+let run=[];
+function travel(k){run.forEach(a=>a.cancel());run=[];document.querySelectorAll(".pk").forEach(e=>e.remove());
+const t=TRIP[k],n=t.n||1,gap=90,long=t.way.length>2?1700:900,back=t.way[0]==1,down=innerWidth<=900,pics=(q,c)=>$(q+" .pix").innerHTML="<i></i>".repeat(c);
+pics("#ph",k==2||(k==3&&!calm)?12:0);pics("#do",k==3?12:0);if(calm)return;
+const add=(e,f,o)=>{const a=e.animate(f,{easing:ease,fill:"backwards",...o});run.push(a);return a};
+for(let c=0;c<n;c++){const e=document.createElement("span");e.className="pk"+(t.photo?" photo":"");$("#db").append(e);add(e,t.way.map((w,x)=>({[down?"top":"left"]:w*100+"%",opacity:k==2&&x==t.way.length-1?0:1})),{duration:long,delay:250+c*(k==2?420:gap)})}
+const land=250+long*(t.way.length>2?.45:.9),end=250+long*.92,rise=[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}];
+add($(back?"#ph p":"#do p"),rise,{duration:450,delay:k==3?1500:0});add($("#db p"),rise,{duration:450,delay:k==2?600:land});if(k!=0)add($(back?"#do p":"#ph p"),rise,{duration:450,delay:k==2?900:end});
+add($("#db .hub"),[{scale:1},{scale:1.55},{scale:1}],{duration:500,delay:k==2?9e4:land,fill:"none"});
+if(k==2)[...$("#ph .pix").children].forEach((e,c)=>add(e,[{scale:0},{scale:1}],{duration:320,delay:300+c*90}));
+if(k==3){[...$("#ph .pix").children].forEach((e,c)=>add(e,[{opacity:1},{opacity:0}],{duration:200,delay:200+c*gap,fill:"both"}));[...$("#do .pix").children].forEach((e,c)=>add(e,[{scale:0},{scale:1}],{duration:320,delay:end+c*gap}))}}
 let i=0;const steps=$(".steps");steps.innerHTML=S.map((s,k)=>`<button type="button" aria-label="Step ${k+1}: ${s[0]}">${k+1}</button>`).join("");
 function step(k){i=k;const s=S[k];$("#t").textContent=s[0];$("#do p").textContent=s[1];$("#db p").textContent=s[2];$("#ph p").textContent=s[3];
 $("#do").classList.toggle("on",s[4].includes("o"));$("#ph").classList.toggle("on",/[px]/.test(s[4]));$("#db").dataset.l=s[4].includes("o")?"on":"";$("#db").dataset.r=s[4]=="x"?"off":s[4].includes("p")?"on":"";
+if($("#walk").classList.contains("in"))travel(k);
 [...steps.children].forEach((b,j)=>j==k?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"))}
 steps.onclick=e=>{const k=[...steps.children].indexOf(e.target);if(k>=0)step(k)};step(0);
 const slides=[...document.querySelectorAll("section")];
+slides.forEach(s=>{[...s.children].filter(e=>!e.matches("video,.ring,table,.trio,.route,.cost")).forEach((e,k)=>e.style.setProperty("--d",k*.12+"s"));s.querySelectorAll("tr").forEach((e,k)=>[...e.children].forEach((c,x)=>c.style.setProperty("--d",.2+k*.11+x*.05+"s")));s.querySelectorAll(".cost div,.trio>*").forEach((e,k)=>e.style.setProperty("--d",.2+k*.16+"s"));s.querySelectorAll(".route li").forEach((e,k)=>e.style.setProperty("--k",k))});
+const seen=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting||e.target.classList.contains("in"))return;e.target.classList.add("in");if(e.target.id=="walk")setTimeout(()=>travel(i),calm?0:700)}),{threshold:.3});slides.forEach(s=>seen.observe(s));
 const at=()=>{const m=innerHeight/2;return Math.max(0,slides.findIndex(s=>{const r=s.getBoundingClientRect();return r.top<=m&&r.bottom>m}))};
 const show=()=>$("#n").textContent=`${at()+1} of ${slides.length}`;addEventListener("scroll",show,{passive:true});show();
 function go(d){const a=at();if(slides[a].id=="walk"&&S[i+d])return step(i+d);slides[a+d]?.scrollIntoView()}
