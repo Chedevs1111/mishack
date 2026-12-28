@@ -49,11 +49,33 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:clamp(11
 tr{display:block;padding:14px 0;border-top:1px solid rgb(188 193 199/.4)}th,td{display:block;width:auto;padding:2px 0;border:0}section{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.bar{display:none}section{break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style></head><body>
+/* Movement: pieces arrive when a slide opens. Without scripts, in print or with reduced motion, everything simply shows */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:20deg}
+.ring{position:absolute;z-index:-1;right:-8vw;top:50%;width:min(58vw,104vh);translate:0 -50%}.ring circle{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.72 1}.ring .tk{stroke:var(--bright);stroke-width:5;stroke-linecap:butt;stroke-dasharray:.16 .84;opacity:.55}
+@media screen and (prefers-reduced-motion:no-preference){
+.js section>*,.js :is(.four li,.cols li,.cols h3,tr>*){transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js section:not(.in)>:not(video,.ring){opacity:0;transform:translateY(38px)}
+.js section:not(.in) tr>*{opacity:0;transform:translateX(-26px)}
+.js .title h1 span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.js .title h1 b{display:block;font-weight:inherit;transition:transform 1.1s var(--ease) var(--d)}.js .title:not(.in) h1 b{transform:translateY(115%)}
+.js .title.in .ring .arc{animation:draw 2.4s .3s var(--ease) both}.js .title.in .ring .tk{animation:tick 2.8s .1s var(--ease) both}.js .title:not(.in) .ring{opacity:0}
+.js .route li>*{transition:opacity .6s,transform .8s var(--ease);transition-delay:calc(.45s + var(--k)*.38s)}.js section:not(.in) .route li>*{opacity:0;transform:translateY(24px)}
+.js .route li::after{transition:scale .5s cubic-bezier(.3,1.6,.5,1) calc(.35s + var(--k)*.38s)}.js section:not(.in) .route li::after{scale:0}
+.js .route li::before{transform-origin:0 0;transition:scale .4s linear calc(.45s + var(--k)*.38s)}.js section:not(.in) .route li::before{scale:0 1}
+.js .red{background:conic-gradient(from var(--turn) at 82% 30%,#cf1a22,#a90d14,#c9161e,#9d0b12,#cf1a22,#a60c13,#c5151d,#a10b12,#cf1a22);transition:--turn 2.6s var(--ease)}.js .red:not(.in){--turn:-90deg}
+.js .steel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.75) 50%,transparent 60%) 140% 0/250% 100% no-repeat}.js .steel.in::after{animation:sheen 1.8s .1s ease-out both}
+.js section:not(.in) :is(.four li,.cols li,.cols h3){opacity:0;transform:translateY(34px)}
+.js .wire{stroke-dasharray:1;transition:stroke .3s var(--w,0s),stroke-width .3s var(--w,0s),stroke-dashoffset .9s .5s var(--ease)}.js section:not(.in) .wire{stroke-dashoffset:1}
+.js .node{transform-box:fill-box;transform-origin:center;transition:scale .6s cubic-bezier(.3,1.5,.5,1) var(--d,0s)}.js .node :is(rect,circle){transition:fill .3s var(--w,0s),stroke .3s var(--w,0s),stroke-width .3s var(--w,0s)}.js section:not(.in) .node{scale:0}
+@keyframes draw{from{stroke-dasharray:0 1}}@keyframes tick{from{rotate:-70deg;opacity:0}}@keyframes sheen{to{background-position:-60% 0}}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:900px){.js section:not(.in) .route li::before{scale:1 0}}
+.pk{fill:#fff;opacity:0}.pk.photo{fill:#d5d8dc}
+@media(max-width:900px){.ring{width:120vw;right:-60vw;top:34%}}
+</style><script>document.documentElement.classList.add("js")</script></head><body>
 
-<section class="title"><video autoplay muted loop playsinline poster="../steel/film/crane.jpg" src="../steel/film/crane.mp4"></video>
+<section class="title"><video autoplay muted loop playsinline poster="../steel/film/crane.jpg" src="../steel/film/crane.mp4"></video><svg class="ring" viewBox="-110 -110 220 220" aria-hidden="true"><circle class="tk" r="104" pathLength="180"/><circle class="arc" r="92" pathLength="1" transform="rotate(150)"/></svg>
 <img src="../steel/steel/wordmark.webp" alt="Mishack Construction Projects" width="1395" height="318">
-<div><h1>How the agents will run a claim</h1><p class="lead" style="margin-top:24px">A plan for the WhatsApp and email system behind the website. Nothing here is built yet.</p></div></section>
+<div><h1 aria-label="How the agents will run a claim"><span aria-hidden="true"><b style="--d:.15s">How the agents</b></span><span aria-hidden="true"><b style="--d:.3s">will run a claim</b></span></h1><p class="lead" style="margin-top:24px">A plan for the WhatsApp and email system behind the website. Nothing here is built yet.</p></div></section>
 
 <section class="steel"><h2>Every claim takes the same five steps</h2>
 <ol class="route"><li><h3>Claim arrives</h3><p>The insurer emails the job to Mishack.</p></li><li><h3>Client contacted</h3><p>We message the homeowner, aiming for within two hours.</p></li><li><h3>Assessment</h3><p>An assessor visits and records the damage in an app.</p></li><li><h3>Report</h3><p>The findings are written up and checked.</p></li><li><h3>Back to insurer</h3><p>The report is sent, and approved repairs are booked.</p></li></ol>
@@ -69,7 +91,7 @@ tr{display:block;padding:14px 0;border-top:1px solid rgb(188 193 199/.4)}th,td{d
 <section class="walk" id="walk"><h2>Follow one claim</h2>
 <div class="steps" role="group" aria-label="Steps in the example claim"></div>
 <div class="walk-in"><svg viewBox="0 0 1000 560" role="img" aria-label="Diagram: the insurer, client, assessor and office connect to four agents, which all connect to one job record in the middle">
-<g id="wires"></g><g id="nodes"></g></svg>
+<g id="wires"></g><g id="pks"></g><g id="nodes"></g></svg>
 <div class="say" aria-live="polite"><h3 id="t"></h3><p class="bubble"><b id="who"></b><span id="msg"></span></p><p class="log"><strong>Written on the job:</strong> <span id="log"></span></p></div></div>
 <p style="font-size:.85em;color:var(--steel)">An invented example, to show how the messages would read.</p></section>
 
@@ -93,7 +115,7 @@ tr{display:block;padding:14px 0;border-top:1px solid rgb(188 193 199/.4)}th,td{d
 const P={Insurer:[90,110],Intake:[320,110],Booking:[680,110],Client:[910,110],Office:[90,450],Updates:[320,450],Report:[680,450],Assessor:[910,450],Job:[500,280]};
 const L=["Insurer-Intake","Intake-Job","Booking-Job","Booking-Client","Report-Job","Assessor-Report","Updates-Job","Office-Updates","Updates-Insurer"];
 const $=s=>document.querySelector(s);
-$("#wires").innerHTML=L.map(l=>{const[a,b]=l.split("-");return`<line class="wire" data-l="${l}" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`}).join("");
+$("#wires").innerHTML=L.map(l=>{const[a,b]=l.split("-");return`<line class="wire" pathLength="1" data-l="${l}" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`}).join("");
 $("#nodes").innerHTML=Object.entries(P).map(([k,[x,y]])=>k=="Job"?`<g class="node hub" data-k="Job"><circle cx="${x}" cy="${y}" r="78"/><text x="${x}" y="${y}">Job record</text></g>`:`<g class="node ${["Insurer","Client","Office","Assessor"].includes(k)?"out":""}" data-k="${k}"><rect x="${x-82}" y="${y-36}" width="164" height="72" rx="5" /><text x="${x}" y="${y}">${k}</text></g>`).join("");
 const S=[
 ["The insurer sends a claim","Email from the insurer","New claim. Burst geyser, bedroom ceiling damaged. Please assess and report.","New job. Client contact details saved. Two-hour timer started.",["Insurer-Intake","Intake-Job"]],
@@ -103,12 +125,30 @@ const S=[
 ["The office checks the report","Message to the office","The draft report is ready. One measurement needs your check. Approve it or send it back?","Report corrected and approved by the office.",["Report-Job","Updates-Job","Office-Updates"]],
 ["The insurer gets the report","Email to the insurer","The assessment report and photos are attached. Please let us know if the repair is approved.","Report sent. Waiting for the insurer’s decision.",["Updates-Job","Updates-Insurer"]],
 ["The repair goes ahead","WhatsApp to the client","Your insurer has approved the repair. Our team can start on Monday at 08:00. Does that work for you?","Approval received. Repair date offered.",["Insurer-Intake","Intake-Job","Booking-Job","Booking-Client"]]];
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,LEG=520,START=250;
+/* The way each message travels, stop by stop */
+const WAY=["Insurer Intake Job","Job Booking Client","Client Booking Job","Assessor Report Job","Report Job Updates Office","Job Updates Insurer","Insurer Intake Job Booking Client"].map(w=>w.split(" "));
+let run=[];
+function travel(k){run.forEach(a=>a.cancel());run=[];$("#pks").innerHTML="";if(calm)return;
+const w=WAY[k],n=k==3?6:1,long=LEG*(w.length-1),add=(e,f,o)=>run.push(e.animate(f,{easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards",...o}));
+for(let c=0;c<n;c++){const e=document.createElementNS("http://www.w3.org/2000/svg",k==3?"rect":"circle");e.setAttribute("class",k==3?"pk photo":"pk");
+if(k==3){e.setAttribute("width",34);e.setAttribute("height",24);e.setAttribute("x",-17);e.setAttribute("y",-12);e.setAttribute("rx",3)}else e.setAttribute("r",12);$("#pks").append(e);
+add(e,w.map(q=>({transform:`translate(${P[q][0]}px,${P[q][1]}px)`,opacity:1,easing:"ease-in-out"})),{duration:long,delay:START+c*130,easing:"linear"})}
+const rise=[{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"none"}];
+add($("#t"),rise,{duration:400});add($(".bubble"),[{opacity:0,transform:"translateY(18px) scale(.94)"},{opacity:1,transform:"none"}],{duration:500,delay:[1,4,5,6].includes(k)?START+long*.6:150});add($(".log"),rise,{duration:500,delay:START+long+(n-1)*130})}
+/* Lines and boxes light up in the order the message reaches them */
+function light(k){const w=WAY[k],go=$("#walk").classList.contains("in")&&!calm;
+document.querySelectorAll(".node").forEach(e=>{const x=w.indexOf(e.dataset.k);e.style.setProperty("--w",go&&x>=0?(START+x*LEG)/1000+"s":"0s")});
+document.querySelectorAll(".wire").forEach(e=>{const[a,b]=e.dataset.l.split("-").map(q=>w.indexOf(q)),x=Math.min(a,b);e.style.setProperty("--w",go&&x>=0?(START+x*LEG+120)/1000+"s":"0s")})}
 let i=0;const steps=$(".steps");steps.innerHTML=S.map((s,k)=>`<button type="button" aria-label="Step ${k+1}: ${s[0]}">${k+1}</button>`).join("");
 function step(k){i=k;const s=S[k];$("#t").textContent=s[0];$("#who").textContent=s[1];$("#msg").textContent=s[2];$("#log").textContent=s[3];
+light(k);if($("#walk").classList.contains("in"))travel(k);
 const on=new Set(s[4].join("-").split("-"));document.querySelectorAll(".wire").forEach(w=>w.classList.toggle("on",s[4].includes(w.dataset.l)));document.querySelectorAll(".node").forEach(n=>n.classList.toggle("on",on.has(n.dataset.k)));
 [...steps.children].forEach((b,j)=>j==k?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"))}
 steps.onclick=e=>{const k=[...steps.children].indexOf(e.target);if(k>=0)step(k)};step(0);
 const slides=[...document.querySelectorAll("section")];
+slides.forEach(s=>{[...s.children].filter(e=>!e.matches("video,.ring,table,.walk-in,.route,.four,.cols")).forEach((e,k)=>e.style.setProperty("--d",k*.12+"s"));s.querySelectorAll("tr").forEach((e,k)=>[...e.children].forEach((c,x)=>c.style.setProperty("--d",.2+k*.1+x*.05+"s")));s.querySelectorAll(".four li").forEach((e,k)=>e.style.setProperty("--d",.2+k*.16+"s"));s.querySelectorAll(".cols>div").forEach((e,k)=>e.querySelectorAll("h3,li").forEach((c,x)=>c.style.setProperty("--d",.15+k*.22+x*.07+"s")));s.querySelectorAll(".route li").forEach((e,k)=>e.style.setProperty("--k",k));s.querySelectorAll(".node").forEach((e,k)=>e.style.setProperty("--d",(e.dataset.k=="Job"?.2:.45+k*.06)+"s"))});
+const seen=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting||e.target.classList.contains("in"))return;e.target.classList.add("in");if(e.target.id=="walk")setTimeout(()=>step(i),calm?0:1300)}),{threshold:.3});slides.forEach(s=>seen.observe(s));
 const at=()=>{const m=innerHeight/2;return Math.max(0,slides.findIndex(s=>{const r=s.getBoundingClientRect();return r.top<=m&&r.bottom>m}))};
 const show=()=>$("#n").textContent=`${at()+1} of ${slides.length}`;addEventListener("scroll",show,{passive:true});show();
 function go(d){const a=at();if(slides[a].id=="walk"&&S[i+d])return step(i+d);slides[a+d]?.scrollIntoView()}
