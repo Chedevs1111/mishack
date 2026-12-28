@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mishack claims system</title><link rel="icon" href="../steel/icon.svg">
+<style>
+@font-face{font-family:Saira;src:url(../plan/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{--ink:#121417;--soft:#4b5057;--line:#c9cdd2;--page:#e8eaec;--card:#fff;--red:#c4111a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 1.05rem/1.5 Saira,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;font-stretch:112%;line-height:1.12;letter-spacing:-.015em}h1{font-size:clamp(1.7rem,3vw,2.5rem)}h2{font-size:1.35rem}h3{font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:10px clamp(16px,3vw,40px);background:var(--ink);color:#eef0f2}
+header :focus-visible{outline-color:#fff}header img{display:block;width:132px;height:auto}
+header nav{display:flex;gap:4px}header nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:inherit;text-decoration:none;font-weight:500;border-radius:3px}header nav a:hover{background:#2b2f35}header nav a[aria-current]{background:var(--red)}
+main{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) 80px;display:grid;gap:28px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}.btn:hover{background:#9c0b13}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--soft)}.btn.alt:hover{background:#dcdfe2}.btn.wa{background:#1b7347}.btn.wa:hover{background:#125233}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft)}.note{padding:14px 18px;background:#dcdfe2;border-radius:4px}
+.jobs{background:var(--card);border-radius:5px;overflow:hidden}
+.jobs a{display:grid;grid-template-columns:1.5fr 1.5fr auto;gap:4px 24px;align-items:center;padding:16px 20px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}.jobs li:first-child a{border-top:0}.jobs a:hover{background:#f4f5f6}
+.jobs strong{font-weight:600;font-size:1.1rem}.jobs span{display:block}.group{display:grid;gap:12px}
+.due{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.due.late{padding:3px 10px;border-radius:3px;background:var(--red);color:#fff}
+.path{display:grid;grid-template-columns:repeat(7,1fr);counter-reset:s}.path li{position:relative;padding-top:26px;font-size:.92rem;color:var(--soft);padding-right:8px}
+.path li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--page);border:3px solid #8b9198;z-index:1}.path li::after{content:"";position:absolute;left:14px;right:0;top:6.5px;height:3px;background:#a6abb1}.path li:last-child::after{display:none}
+.path .ok::before{background:var(--ink);border-color:var(--ink)}.path .ok::after{background:var(--ink)}.path .now{color:var(--ink);font-weight:600}.path .now::before{background:var(--red);border-color:var(--red)}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{display:grid;gap:18px;padding:clamp(18px,2.4vw,30px);background:var(--card);border-radius:5px}.card.act{border-top:5px solid var(--red)}
+label{display:grid;gap:6px;font-weight:550}label.in{display:flex;gap:10px;align-items:center;min-height:44px}label.in input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+input,select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1.5px solid #7d838a;border-radius:3px;background:#fff;font-weight:400}textarea{resize:vertical}
+.miss input{border-color:var(--red);background:#fdf0f0}.err{color:var(--red);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.item{display:grid;grid-template-columns:1fr 1.4fr .8fr 1.4fr auto;gap:12px;align-items:end;padding-bottom:18px;border-bottom:1px solid var(--line)}
+dl{display:grid;gap:12px}dt{color:var(--soft);font-size:.95rem}dd{overflow-wrap:anywhere}
+.log li{padding:12px 0;border-top:1px solid var(--line)}.log li:first-child{border:0;padding-top:0}.log b{font-weight:600}.log time{color:var(--soft);font-size:.92rem;margin-left:8px}.log p{overflow-wrap:anywhere;white-space:pre-wrap}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pics img{display:block;width:100%;height:130px;object-fit:cover;border-radius:3px}.pics button{width:100%;margin-top:4px;min-height:44px;border:0;background:none;text-decoration:underline;cursor:pointer}
+.sheet{display:grid;gap:22px;padding:clamp(20px,4vw,56px);background:#fff;border-radius:5px}.sheet table{width:100%;border-collapse:collapse;text-align:left}.sheet th,.sheet td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}.sheet .pics{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}.sheet .pics img{height:auto}.wide{overflow-x:auto}.sheet .mark{padding:16px;background:var(--ink)}.sheet .mark img{width:190px;height:auto;display:block}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:9;padding:13px 20px;border-radius:4px;background:var(--ink);color:#fff;font-weight:550;width:max-content;max-width:92vw}
+@media(max-width:860px){header{flex-direction:column;align-items:stretch;gap:8px}header nav{justify-content:space-between}header nav a{padding:0 10px}.split,.g2,.item{grid-template-columns:minmax(0,1fr)}.jobs a{grid-template-columns:1fr}.due{justify-self:start}.path{grid-template-columns:1fr}.path li{padding:0 0 12px 28px}.path li::before{top:3px}.path li::after{left:6.5px;top:16px;bottom:-4px;right:auto;width:3px;height:auto}}
+@media print{header,.noprint,.toast{display:none!important}body{background:#fff}main{padding:0;max-width:none}.sheet{padding:0}.sheet .mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pics figure,tr{break-inside:avoid}}
+</style></head><body>
+<header><a href="#/" aria-label="Mishack claims, all jobs"><img src="../steel/steel/wordmark.webp" alt="" width="1395" height="318"></a>
+<nav aria-label="Main"><a href="#/">Jobs</a><a href="#/new">New claim</a><a href="#/visits">Assessor</a><a href="#/settings">Settings</a></nav></header>
+<main id="app" tabindex="-1" style="outline:0"></main><div id="live" role="status"></div>
+<script>
+"use strict";
+const HOUR=36e5, $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when=t=>new Date(t).toLocaleString("en-ZA",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const local=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const first=n=>String(n||"").trim().split(/\s+/)[0]||"there";
+const fresh=()=>({jobs:[],set:{contact:2,report:84,insurer:"",insurerEmail:""}});
+let S=fresh();
+
+/* Saved in this browser only */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open("mishack-claims",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const load=async()=>{const d=await idb();return new Promise((ok,no)=>{const r=d.transaction("s").objectStore("s").get("state");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})};
+const save=async()=>{try{const d=await idb();await new Promise((ok,no)=>{const t=d.transaction("s","readwrite");t.objectStore("s").put(S,"state");t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)})}catch(e){console.error(e);toast("This change could not be saved. Free some space on this device, then try again.")}};
+let tt;const toast=m=>{$("#live").innerHTML=`<div class="toast">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>$("#live").innerHTML="",5000)};
+
+/* The route from the client's sketch */
+const PATH=["Claim","Client contacted","Visit booked","Assessment","Report","Insurer","Repair"];
+const ST={contact:{at:1,turn:"you",next:"Message the client"},reply:{at:2,turn:"wait",next:"Waiting for the client to choose a time"},visit:{at:3,turn:"wait",next:"Waiting for the assessor’s visit"},report:{at:4,turn:"you",next:"Check the report"},send:{at:5,turn:"you",next:"Send the report to the insurer"},decision:{at:5,turn:"wait",next:"Waiting for the insurer’s decision"},repair:{at:6,turn:"you",next:"Offer the client a repair date"},work:{at:6,turn:"wait",next:"Repair booked"},done:{at:7,turn:"done",next:"Finished"},closed:{at:7,turn:"done",next:"Closed without a repair"}};
+const log=(j,who,text)=>j.log.push({t:Date.now(),who,text});
+const move=(j,stage)=>{j.stage=stage;j.since=Date.now()};
+
+/* Intake agent: reads a claim and picks out the details */
+function intake(text){
+  const pick=(...names)=>{for(const n of names){const m=text.match(new RegExp("^[ \\t]*(?:"+n+")[ \\t]*[:\\-][ \\t]*(\\S.*)$","im"));if(m)return m[1].trim()}return""};
+  return{claim:pick("claim(?: (?:no|number|ref|reference))?\\.?","ref(?:erence)?"),name:pick("client(?: name)?","insured(?: name)?","policy ?holder","owner","name"),
+    phone:pick("(?:client )?(?:phone|cell|mobile|tel|telephone|contact)(?: (?:no|number))?\\.?")||(text.match(/(?:\+27|\b0)[\s-]?\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/)||[""])[0],
+    address:pick("(?:risk |property |site )?address","property","location"),damage:pick("damage(?: description)?","description","incident","details","loss")};
+}
+const NEED={name:"Client name",phone:"Client phone",address:"Address",damage:"What is damaged"};
+const phoneOk=p=>/^(0\d{9}|\+?[1-9]\d{8,14})$/.test(String(p).replace(/[\s()-]/g,""));
+const wa=(p,t)=>"https://wa.me/"+String(p).replace(/\D/g,"").replace(/^0/,"27")+"?text="+encodeURIComponent(t);
+
+/* Booking agent: offers times nobody else has, and writes the messages */
+const taken=not=>new Set(S.jobs.filter(j=>j!==not).flatMap(j=>j.stage=="reply"?j.offers:j.stage=="visit"?[j.visit]:[]));
+function slots(j){const t=taken(j),out=[],d=new Date();for(let n=1;out.length<2&&n<60;n++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);if(x.getDay()%6==0)continue;for(const h of out.length?[14,9]:[9,14]){const v=+new Date(x).setHours(h);if(!t.has(v)){out.push(v);break}}}return out}
+const by=()=>S.set.insurer||"Your insurer";
+const draft={
+  contact:j=>`Hello ${first(j.name)}, this is Mishack Construction Projects. ${by()} asked us to assess the damage at ${j.address}. Would one of these times suit you?\n\n1. ${when(j.offers[0])}\n2. ${when(j.offers[1])}\n\nPlease reply with 1 or 2, or suggest another time.`,
+  remind:j=>`Hello ${first(j.name)}, we still need a time to assess the damage at ${j.address}. Does ${when(j.offers[0])} or ${when(j.offers[1])} suit you? You can also phone us on 083 762 7112.`,
+  repair:(j,t)=>`Hello ${first(j.name)}, good news: the repair at ${j.address} is approved. Our team can start on ${when(t)}. Does that suit you?`,
+  email:j=>`Good day,\n\nPlease find attached our assessment report for ${j.claim?`claim ${j.claim}, `:""}${j.name}, ${j.address}.\n\nPlease let us know whether the repair is approved.\n\nKind regards\nMishack Construction Projects\n083 762 7112`};
+
+/* Report agent: turns the assessor's notes into a draft and lists what is missing */
+function report(j){const a=j.visitNotes;return`We visited ${j.address} on ${when(j.assessed)} to assess the reported damage: ${j.damage.replace(/[.\s]+$/,"")}. We recorded ${a.items.length} damaged ${a.items.length==1?"area":"areas"} and took ${a.photos.length} ${a.photos.length==1?"photo":"photos"}.${a.unsafe?" The assessor marked part of the property as unsafe.":""}${a.notes?"\n\n"+a.notes:""}`}
+const gaps=j=>[!j.visitNotes.photos.length&&"There are no photos.",...j.visitNotes.items.flatMap(i=>[!i.size&&`${i.area}: no size recorded.`,!i.fix&&`${i.area}: no repair suggested.`])].filter(Boolean);
+
+/* Updates agent: watches the deadlines */
+function due(j){if(j.stage=="contact")return j.created+S.set.contact*HOUR;if(j.stage=="reply")return j.since+24*HOUR;if(j.stage=="report"||j.stage=="send")return j.assessed+S.set.report*HOUR;if(j.stage=="visit")return j.visit;return 0}
+function clock(j){const d=due(j);if(!d)return"";const m=Math.round((d-Date.now())/6e4),a=Math.abs(m),s=a>=2880?Math.floor(a/1440)+" days":a>=60?Math.floor(a/60)+" h "+a%60+" min":a+" min",late=m<0;
+  const w=j.stage=="visit"?(late?"Visit was "+when(d):"Visit "+when(d)):j.stage=="reply"?(late?"No reply: send a reminder":"Reminder due in "+s):late?"Late by "+s:s+" left";return`<span class="due ${late?"late":""}">${esc(w)}</span>`}
+
+const F=(n,l,v="",x="")=>`<label>${l}<input name="${n}" value="${esc(v)}" ${x}></label>`;
+const path=j=>`<ol class="path" aria-label="Progress">${PATH.map((p,i)=>`<li class="${i<ST[j.stage].at?"ok":i==ST[j.stage].at?"now":""}" ${i==ST[j.stage].at?'aria-current="step"':""}>${p}</li>`).join("")}</ol>`;
+const tag=j=>j.example?" (example)":"";
+
+const V={
+""(){const g=(t,k)=>{const l=S.jobs.filter(j=>ST[j.stage].turn==k).sort((a,b)=>(due(a)||9e15)-(due(b)||9e15));return l.length?`<section class="group"><h2>${t}</h2><ul class="jobs">${l.map(j=>`<li><a href="#/job/${j.id}"><span><strong>${esc(j.name)}${tag(j)}</strong><span class="muted">${esc(j.address)}</span></span><span>${ST[j.stage].next}</span><span data-clock="${j.id}">${clock(j)}</span></a></li>`).join("")}</ul></section>`:""};
+  return`<div class="top"><h1>Jobs</h1><a class="btn" href="#/new">New claim</a></div>${S.jobs.length?g("Needs the office now","you")+g("Waiting for someone else","wait")+g("Finished","done"):`<div class="card"><h2>No jobs yet</h2><p>Paste a claim email to open the first one, or load three made-up jobs to see how it works.</p><div class="row"><a class="btn" href="#/new">Paste a claim</a><button class="btn alt" data-do="examples">Load example jobs</button></div></div>`}
+  <p class="note">This is a first version. The agents follow fixed rules, and you press send. Jobs are saved only in this browser, on this device.</p>`},
+new(){const d=V.d||{};return`<h1>New claim</h1><div class="split"><form class="card" data-form="read"><label>Paste the insurer’s email or the client’s message<textarea name="text" rows="13" required>${esc(V.text||"")}</textarea></label><div class="row"><button class="btn">Read the claim</button><button type="button" class="btn alt" data-do="sample">Use an example email</button></div></form>
+  <form class="card" data-form="open"><div><h2>Details</h2><p class="muted">${V.text?"The Intake agent filled these in. Please check them.":"Filled in from the email, or type them yourself."}</p></div>
+  ${Object.entries(NEED).map(([k,l])=>`<div class="${V.text&&!d[k]?"miss":""}">${F(k,l+(V.text&&!d[k]?" (not found in the email)":""),d[k],`required maxlength="${k=="damage"?500:200}" ${k=="phone"?'type="tel"':""}`)}</div>`).join("")}${F("claim","Claim number, if there is one",d.claim,'maxlength="80"')}<p class="err" id="e" role="alert"></p><button class="btn">Open the job</button></form></div>`},
+job(id){const j=J(id);if(!j)return V.none();return`<div class="top"><div><h1>${esc(j.name)}${tag(j)}</h1><p class="muted">${esc(j.address)}</p></div><span data-clock="${j.id}">${clock(j)}</span></div>${path(j)}<div class="split">${act(j)}
+  <div class="card"><h2>Details</h2><dl><div><dt>Damage</dt><dd>${esc(j.damage)}</dd></div><div><dt>Phone</dt><dd><a href="tel:${esc(j.phone.replace(/[^\d+]/g,""))}">${esc(j.phone)}</a></dd></div><div><dt>Claim number</dt><dd>${esc(j.claim||"None")}</dd></div>${j.visit?`<div><dt>Visit</dt><dd>${when(j.visit)}</dd></div>`:""}</dl>${j.visitNotes.items.length&&j.assessed?`<a href="#/report/${j.id}">Open the report</a>`:""}</div></div>
+  <section class="card"><h2>Job record</h2><ol class="log">${[...j.log].reverse().map(l=>`<li><b>${esc(l.who)}</b><time>${when(l.t)}</time><p>${esc(l.text)}</p></li>`).join("")}</ol><form class="row" data-form="note" data-id="${j.id}"><label style="flex:1 1 260px">Add a note<input name="text" required maxlength="500"></label><button class="btn alt" style="align-self:end">Add</button></form></section>
+  <div><button class="btn alt" data-do="remove" data-id="${j.id}">Delete this job</button></div>`},
+visits(){const l=S.jobs.filter(j=>j.stage=="visit").sort((a,b)=>a.visit-b.visit);return`<h1>Assessor visits</h1>${l.length?`<ul class="jobs">${l.map(j=>`<li><a href="#/visit/${j.id}"><span><strong>${esc(j.address)}</strong><span class="muted">${esc(j.name)}${tag(j)}</span></span><span>${esc(j.damage)}</span><span class="due">${when(j.visit)}</span></a></li>`).join("")}</ul>`:`<p class="card">No visits are booked. A visit appears here once the client has chosen a time.</p>`}`},
+visit(id){const j=J(id);if(!j||j.stage!="visit")return V.none();const a=j.visitNotes;return`<div><h1>${esc(j.address)}</h1><p class="muted">${esc(j.name)}, ${when(j.visit)}. ${esc(j.damage)}</p></div><div class="row"><a class="btn alt" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(j.address)}">Directions</a><a class="btn alt" href="tel:${esc(j.phone.replace(/[^\d+]/g,""))}">Call the client</a></div>
+  <form class="card" data-form="assess" data-id="${j.id}"><h2>Damaged areas</h2>${(a.items.length?a.items:[{}]).map((i,n)=>`<div class="item">${F("area","Area",i.area,'placeholder="Main bedroom" maxlength="100"')}${F("what","Damage",i.what,'placeholder="Ceiling sagging, insulation wet" maxlength="300"')}${F("size","Size",i.size,'placeholder="3 × 4 m" maxlength="60"')}${F("fix","Repair needed",i.fix,'placeholder="Replace ceiling boards" maxlength="300"')}<button type="button" class="btn alt" data-do="dropItem" data-id="${j.id}" data-n="${n}">Remove</button></div>`).join("")}<div><button type="button" class="btn alt" data-do="addItem" data-id="${j.id}">Add another area</button></div>
+  <h2>Photos</h2><label>Take or choose photos<input type="file" accept="image/*" multiple data-photos="${j.id}"></label>${pics(a,j.id)}<label>Notes for the report<textarea name="notes" rows="4" maxlength="3000">${esc(a.notes||"")}</textarea></label><label class="in"><input type="checkbox" name="unsafe" ${a.unsafe?"checked":""}>Part of the property is unsafe</label><p class="err" id="e" role="alert"></p><button class="btn">Finish the assessment</button></form>`},
+report(id){const j=J(id);if(!j||!j.assessed)return V.none();const a=j.visitNotes;return`<div class="row noprint"><a class="btn alt" href="#/job/${j.id}">Back to the job</a><button class="btn" data-do="print">Print or save as PDF</button></div>
+  <article class="sheet"><div class="mark"><img src="../steel/steel/wordmark.webp" alt="Mishack Construction Projects" width="1395" height="318"></div><div><h1>Assessment report</h1><p class="muted">${j.checked?`Checked by ${esc(j.checked)}`:"Draft, not yet checked"}</p></div>
+  <table><tr><th scope="row">Client</th><td>${esc(j.name)}</td></tr><tr><th scope="row">Address</th><td>${esc(j.address)}</td></tr><tr><th scope="row">Claim number</th><td>${esc(j.claim||"None")}</td></tr><tr><th scope="row">Assessed</th><td>${when(j.assessed)}</td></tr></table>
+  <div><h2>Summary</h2><p style="white-space:pre-wrap;margin-top:8px">${esc(j.report)}</p></div><div><h2>Damage and repairs</h2><div class="wide"><table><tr><th>Area</th><th>Damage</th><th>Size</th><th>Repair needed</th></tr>${a.items.map(i=>`<tr><td>${esc(i.area)}</td><td>${esc(i.what)}</td><td>${esc(i.size||"Not recorded")}</td><td>${esc(i.fix||"Not recorded")}</td></tr>`).join("")}</table></div></div>${a.photos.length?`<div><h2 style="margin-bottom:10px">Photos</h2>${pics(a)}</div>`:""}<p class="muted">Mishack Construction Projects, 083 762 7112</p></article>`},
+settings(){return`<h1>Settings</h1><div class="split"><form class="card" data-form="settings"><h2>Deadlines and insurer</h2><div class="g2">${F("contact","Hours to contact the client",S.set.contact,'type="number" min="1" max="168" required')}${F("report","Hours to finish the report",S.set.report,'type="number" min="1" max="720" required')}</div><p class="muted">The report clock starts when the assessor finishes the visit.</p>${F("insurer","Insurer’s name, used in messages",S.set.insurer,'maxlength="80"')}${F("insurerEmail","Email address for reports",S.set.insurerEmail,'type="email" maxlength="200"')}<div><button class="btn">Save settings</button></div></form>
+  <div class="card"><h2>Your data</h2><p>Jobs are saved only in this browser. Clearing browser data removes them, so save a backup often. The backup file contains client details: keep it private.</p><button class="btn" data-do="backup">Save a backup</button><label>Restore a backup. This replaces the jobs here.<input type="file" accept=".json,application/json" id="restore"></label><button class="btn alt" data-do="examples">Load example jobs</button><button class="btn alt" data-do="wipe">Delete all jobs</button></div></div>`},
+none(){return`<h1>This job isn’t here</h1><p>It may have moved to another step, been deleted, or been saved on a different device.</p><div><a class="btn" href="#/">See all jobs</a></div>`}};
+const J=id=>S.jobs.find(j=>j.id==id);
+const pics=(a,id)=>a.photos.length?`<div class="pics">${a.photos.map((p,n)=>`<figure style="margin:0"><img src="${esc(p)}" alt="Damage photo ${n+1}">${id?`<button type="button" data-do="dropPhoto" data-id="${id}" data-n="${n}">Remove photo ${n+1}</button>`:""}</figure>`).join("")}</div>`:"";
+
+/* What the office does at each step */
+const msg=(j,t,label)=>`<label>Message to the client<textarea id="m" rows="9">${esc(t)}</textarea></label><div class="row"><a class="btn wa" id="w" data-p="${esc(j.phone)}" target="_blank" rel="noreferrer" href="${esc(wa(j.phone,t))}">Open in WhatsApp</a><button class="btn" data-do="${label[0]}" data-id="${j.id}">${label[1]}</button></div>`;
+function act(j){const c=(who,h,b)=>`<section class="card act"><div><h2>${h}</h2><p class="muted">${who}</p></div>${b}</section>`,id=j.id;
+  switch(j.stage){
+  case"contact":return c("The Booking agent found two free times and wrote this message.","Message the client",msg(j,draft.contact(j),["sent","I’ve sent it"]));
+  case"reply":return c(`Sent ${when(j.since)}. The Booking agent is holding both times.`,"Which time did the client choose?",`<form data-form="book" data-id="${id}" class="card" style="padding:0">${j.offers.map((o,n)=>`<label class="in"><input type="radio" name="t" value="${o}" ${n?"":"checked"}>${when(o)}</label>`).join("")}<label class="in"><input type="radio" name="t" value="other">Another time</label>${F("other","Other date and time","",'type="datetime-local"')}<p class="err" id="e" role="alert"></p><div><button class="btn">Book the visit</button></div></form><details><summary>The client hasn’t replied</summary><div class="card" style="padding:16px 0 0">${msg(j,draft.remind(j),["reminded","I’ve sent the reminder"])}</div></details>`);
+  case"visit":return c("The assessor records the damage on the Assessor page.","The visit is booked",`<p>${when(j.visit)}</p><div class="row"><a class="btn" href="#/visit/${id}">Open the assessment</a><button class="btn alt" data-do="rebook" data-id="${id}">Change the time</button></div>`);
+  case"report":{const g=gaps(j);return c("The Report agent wrote this draft from the assessor’s notes.","Check the report",`${g.length?`<div class="note"><strong>Worth checking first</strong><ul>${g.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}<form data-form="approve" data-id="${id}" class="card" style="padding:0"><label>Summary<textarea name="report" rows="9" required maxlength="6000">${esc(j.report)}</textarea></label>${F("checked","Your name, as the person who checked it","",'required maxlength="80"')}<div class="row"><button class="btn">Approve the report</button><button type="button" class="btn alt" data-do="reassess" data-id="${id}">Send back to the assessor</button></div></form><a href="#/report/${id}">See the full report</a>`)}
+  case"send":return c(`Checked by ${esc(j.checked)}.`,"Send the report to the insurer",`<p>First save the report as a PDF. Then open the email and attach it.</p><div class="row"><a class="btn alt" href="#/report/${id}">Open the report</a><a class="btn alt" href="mailto:${encodeURIComponent(S.set.insurerEmail)}?subject=${encodeURIComponent(`Assessment report: ${j.claim||j.name}`)}&body=${encodeURIComponent(draft.email(j))}">Write the email</a><button class="btn" data-do="sentReport" data-id="${id}">I’ve sent it</button></div>`);
+  case"decision":return c(`Report sent ${when(j.since)}.`,"What did the insurer decide?",`<div class="row"><button class="btn" data-do="yes" data-id="${id}">Repair approved</button><button class="btn alt" data-do="no" data-id="${id}">Repair declined</button></div>`);
+  case"repair":{const t=slots(j)[0];return c("The Booking agent wrote this message. Change the date and it updates.","Offer a repair date",`<label>Start date and time<input type="datetime-local" id="rd" data-id="${id}" value="${local(t)}"></label>${msg(j,draft.repair(j,t),["repairSet","I’ve sent it"])}`)}
+  case"work":return c("Mark it finished once the client has walked through the work.","The repair is booked",`<p>${when(j.repair)}</p><div><button class="btn" data-do="finish" data-id="${id}">Repair finished</button></div>`);
+  default:return c(`Closed ${when(j.since)}.`,ST[j.stage].next,"<p>Nothing more to do.</p>")}}
+
+const blank=()=>({items:[],photos:[],notes:"",unsafe:false});
+function open(d,x={}){const j={id:crypto.randomUUID().slice(0,8),name:"",phone:"",address:"",damage:"",claim:"",...d,created:Date.now(),since:Date.now(),stage:"contact",log:[],visitNotes:blank(),...x};j.offers=slots(j);S.jobs.push(j);log(j,"Intake agent",`Opened the job. Client to be contacted by ${when(j.created+S.set.contact*HOUR)}.`);log(j,"Booking agent",`Found two free times: ${j.offers.map(when).join(" and ")}.`);return j}
+const EX=`Subject: New claim\n\nClaim number: EX-1042\nClient: Thandi Example\nPhone: 083 762 7112\nAddress: 14 Sample Street, Pretoria\nDamage: Burst geyser. Main bedroom ceiling is sagging and the carpet is wet.\n\nPlease assess and send us a report.`;
+const A={
+sample(){V.text=EX;V.d=intake(EX)},
+examples(){const o={example:true,phone:"083 762 7112"};
+  open({name:"Thandi Example",address:"14 Sample Street, Pretoria",damage:"Burst geyser, bedroom ceiling sagging",claim:"EX-1042"},o);
+  const b=open({name:"Pieter Example",address:"8 Demo Avenue, Cape Town",damage:"Storm damage, roof tiles lifted",claim:"EX-1038"},o);b.visit=b.offers[0];move(b,"visit");log(b,"Booking agent",`Client chose ${when(b.visit)}. Visit booked.`);
+  const c=open({name:"Lerato Example",address:"3 Test Close, Durban",damage:"Kitchen fire, wall and cupboards burnt",claim:"EX-1031"},o);c.assessed=Date.now()-6*HOUR;c.visit=c.assessed;c.visitNotes.items=[{area:"Kitchen",what:"Cupboards burnt, wall plaster cracked",size:"4 m of cupboards",fix:"Replace cupboards, replaster and paint"},{area:"Passage",what:"Smoke marks on the ceiling",size:"",fix:"Clean and repaint"}];c.report=report(c);move(c,"report");log(c,"Report agent","Draft report ready for the office to check.");location.hash="#/"},
+sent(j){log(j,"Booking agent","Message sent to the client:\n"+$("#m").value);move(j,"reply")},
+reminded(j){log(j,"Booking agent","Reminder sent to the client:\n"+$("#m").value);j.since=Date.now()},
+rebook(j){log(j,"Office",`The visit on ${when(j.visit)} needs a new time.`);j.visit=0;j.offers=slots(j);move(j,"contact");j.created=Date.now()},
+reassess(j){log(j,"Office","Sent back to the assessor for more detail.");j.assessed=0;move(j,"visit")},
+sentReport(j){log(j,"Updates agent","Report sent to the insurer. Waiting for a decision.");move(j,"decision")},
+yes(j){log(j,"Updates agent","The insurer approved the repair.");move(j,"repair")},
+no(j){if(!confirm("Close this job because the insurer declined the repair?"))return;log(j,"Updates agent","The insurer declined the repair. Job closed.");move(j,"closed")},
+repairSet(j){const t=+new Date($("#rd").value);if(!t)return toast("Choose a start date and time first.");j.repair=t;log(j,"Booking agent","Message sent to the client:\n"+$("#m").value);move(j,"work")},
+finish(j){log(j,"Office","Repair finished and walked through with the client.");move(j,"done")},
+remove(j){if(!confirm(`Delete the job for ${j.name}? This can’t be undone.`))return;S.jobs=S.jobs.filter(x=>x!==j);location.hash="#/"},
+wipe(){if(confirm("Delete every job on this device? This can’t be undone."))S.jobs=[]},
+addItem(j){keep(j);j.visitNotes.items.push({})},dropItem(j,n){keep(j);j.visitNotes.items.splice(n,1)},dropPhoto(j,n){keep(j);j.visitNotes.photos.splice(n,1)},
+print(){print()},
+backup(){const u="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(S)),a=document.createElement("a");a.href=u;a.download=`mishack-claims-${local(Date.now()).slice(0,10)}.json`;a.click()}};
+/* Copy what the assessor has typed so far into the job */
+function keep(j){const f=$('[data-form="assess"]');if(!f)return;const g=n=>[...f.querySelectorAll(`[name=${n}]`)].map(e=>e.value.trim()),[a,w,s,x]=["area","what","size","fix"].map(g);j.visitNotes.items=a.map((v,i)=>({area:v,what:w[i],size:s[i],fix:x[i]}));j.visitNotes.notes=f.notes.value.trim();j.visitNotes.unsafe=f.unsafe.checked}
+const err=m=>{$("#e").textContent=m};
+const FORMS={
+read(d){V.text=d.text;V.d=intake(d.text);return true},
+open(d){if(!phoneOk(d.phone))return err("Enter a full phone number, for example 082 123 4567.");for(const k in NEED)if(!d[k])return err(`Fill in: ${NEED[k].toLowerCase()}.`);const j=open(d,V.text==EX?{example:true}:{});V.text=V.d=null;location.hash="#/job/"+j.id;return true},
+book(d,j){const t=d.t=="other"?+new Date(d.other):+d.t;if(!t)return err("Choose the date and time.");if(t<Date.now())return err("That time has already passed.");if(taken(j).has(t))return err("Another job already has that time. Choose a different one.");j.visit=t;log(j,"Booking agent",`Client chose ${when(t)}. Visit booked.`);move(j,"visit");return true},
+assess(d,j){keep(j);const a=j.visitNotes;a.items=a.items.filter(i=>i.area||i.what||i.size||i.fix);if(!a.items.length||a.items.some(i=>!i.area||!i.what)){save();return err("Give each damaged area a name and describe the damage.")}j.assessed=Date.now();j.checked="";j.report=report(j);log(j,"Assessor",`Finished the visit: ${a.items.length} damaged ${a.items.length==1?"area":"areas"}, ${a.photos.length} ${a.photos.length==1?"photo":"photos"}.`);log(j,"Report agent",`Draft report ready. Due by ${when(j.assessed+S.set.report*HOUR)}.`);move(j,"report");location.hash="#/job/"+j.id;return true},
+approve(d,j){j.report=d.report;j.checked=d.checked;log(j,"Office",`Report approved by ${d.checked}.`);move(j,"send");return true},
+note(d,j){log(j,"Office",d.text);return true},
+settings(d){S.set={contact:+d.contact,report:+d.report,insurer:d.insurer,insurerEmail:d.insurerEmail};toast("Settings saved.");return true}};
+
+function render(focus){const[v="",id]=location.hash.replace(/^#\//,"").split("/");app.innerHTML=(Object.hasOwn(V,v)&&typeof V[v]=="function"?V[v]:V.none)(id);
+  const tab={"":"",job:"",report:"",new:"new",visits:"visits",visit:"visits",settings:"settings"}[v];document.querySelectorAll("header nav a").forEach(a=>a.hash=="#/"+tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(focus){scrollTo(0,0);app.focus({preventScroll:true})}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-do]");if(!b)return;const j=b.dataset.id&&J(b.dataset.id);if(b.dataset.id&&!j)return;const st=j&&j.stage;A[b.dataset.do](j,+b.dataset.n);if(["print","backup"].includes(b.dataset.do)||(b.dataset.do=="repairSet"&&j.stage==st))return;await save();render(j&&j.stage!=st)});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,typeof v=="string"?v.trim():v]));if(FORMS[f.dataset.form](d,f.dataset.id&&J(f.dataset.id))){await save();render(true)}});
+document.addEventListener("input",e=>{if(e.target.id=="rd"&&+new Date(e.target.value))$("#m").value=draft.repair(J(e.target.dataset.id),+new Date(e.target.value));if(e.target.id=="m"||e.target.id=="rd"){const c=e.target.closest(".card"),m=c.querySelector("#m"),w=c.querySelector("#w");w.href=wa(w.dataset.p,m.value)}if(e.target.name=="other")document.querySelector('[name=t][value=other]').checked=true});
+document.addEventListener("change",async e=>{const t=e.target;
+  if(t.dataset.photos){const j=J(t.dataset.photos);keep(j);let bad=0;for(const f of t.files)try{j.visitNotes.photos.push(await shrink(f))}catch{bad++}await save();render();if(bad)toast(`${bad} ${bad==1?"file":"files"} could not be opened as a photo.`)}
+  else if(t.closest('[data-form="assess"]')){keep(J(t.closest("form").dataset.id));save()}
+  if(t.id=="restore"&&t.files[0])try{const d=JSON.parse(await t.files[0].text());if(!Array.isArray(d.jobs)||!d.jobs.every(j=>/^[\w-]+$/.test(j.id)&&Object.hasOwn(ST,j.stage)&&["name","phone","address","damage"].every(k=>typeof j[k]=="string")&&Array.isArray(j.log)&&Array.isArray(j.offers)&&Array.isArray(j.visitNotes?.items)&&Array.isArray(j.visitNotes?.photos)&&j.visitNotes.photos.every(p=>/^data:image\/jpeg;base64,/.test(p)))||!(d.set?.contact>0&&d.set?.report>0))throw 0;if(!confirm(`Replace the jobs here with the ${d.jobs.length} in this backup?`))return;S={jobs:d.jobs,set:{...fresh().set,...d.set}};await save();location.hash="#/";toast("Backup restored.")}catch{toast("That file isn’t a Mishack backup.")}});
+/* Photos are made smaller so many fit on the device */
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader;r.onerror=no;r.onload=()=>{const i=new Image;i.onerror=no;i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.75))};i.src=r.result};r.readAsDataURL(f)});
+addEventListener("hashchange",()=>render(true));
+setInterval(()=>document.querySelectorAll("[data-clock]").forEach(e=>{const j=J(e.dataset.clock);if(j)e.innerHTML=clock(j)}),3e4);
+load().then(s=>{if(s)S=s}).catch(()=>toast("This browser won’t let the page save jobs. Try a normal window, not a private one.")).finally(()=>render());
+</script></body></html>
