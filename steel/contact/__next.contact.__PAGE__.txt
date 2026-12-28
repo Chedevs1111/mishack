@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+2:"$Sreact.suspense"
+3:"/mishack/steel/_next/static/chunks/3qcila6tcnpiy.js"
+4:I[81191,["$3"],"default"]
+5:I[42724,["$3"],"default"]
+6:I[39756,["$3"],"default"]
+7:I[37457,["$3"],"default"]
+8:I[22016,["$3"],""]
+9:I[59874,["$3"],"default"]
+10:"/mishack/steel/_next/static/chunks/2-33wu4-r5hpu.js"
+11:I[10595,["$3","$10"],"default"]
+17:"ViewportBoundary"
+18:I[97367,["$3"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$3"],"$19"]
+1b:I[27201,["$3"],"IconMark"]
+:HL["/mishack/steel/_next/static/chunks/37i7_js43odca.css","style"]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","section",null,{"className":"top","data-bg":"crane","children":[["$","div",null,{"className":"top-ring","aria-hidden":true,"children":["$","div",null,{"data-depth":"-0.3","suppressHydrationWarning":true,"children":["$","svg",null,{"viewBox":"-110 -110 220 220","children":[["$","circle",null,{"r":"104","pathLength":"180","className":"ring-ticks"}],["$","circle",null,{"r":"92","pathLength":"1","className":"ring-arc"}]]}]}]}],["$","h1",null,{"className":"lines","data-reveal":true,"children":[["$","span","Tell us what",{"className":"line","children":["$","span",null,{"children":["Tell us what"," "]}]}],["$","span","needs building.",{"className":"line","children":["$","span",null,{"children":["needs building.",false]}]}]]}],"$undefined"]}],["$","section",null,{"className":"band tight contact","data-bg":"crane","children":[["$","$L11",null,{}],["$","dl",null,{"children":[["$","div",null,{"id":"whatsapp","children":[["$","dt",null,{"children":"WhatsApp"}],["$","dd",null,{"children":["$","a",null,{"href":"https://wa.me/27837627112?text=Hello%20Mishack%2C%20I'd%20like%20a%20quote.","children":"Start a chat"}]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Phone"}],["$","dd",null,{"children":["$","a",null,{"href":"tel:0837627112","children":"083 762 7112"}]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"Email"}],["$","dd",null,{"children":["$","a",null,{"href":"mailto:enquiries@mishackconstruction.co.za","children":"enquiries@mishackconstruction.co.za"}]}]]}],"$L12","$L13"]}]]}]],["$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$b"}}]]
+c:[["children",{"s":"contact","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mishack/steel/_next/static/chunks/37i7_js43odca.css","precedence":"next"}],["$","script","script-0",{"src":"/mishack/steel/_next/static/chunks/3qcila6tcnpiy.js","async":true}]],["$","html",null,{"lang":"en-ZA","className":"wwZx6G_variable","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","a",null,{"href":"#main","className":"skip","children":"Skip to content"}],["$","$2",null,{"children":["$","$L4",null,{}]}],["$","$2",null,{"children":["$","$L5",null,{}]}],["$","main",null,{"id":"main","children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"foot","children":["$","div",null,{"className":"foot-in","children":[["$","img",null,{"src":"/mishack/steel/steel/wordmark.webp","alt":"Mishack Construction Projects","width":"1395","height":"318","loading":"lazy"}],["$","div",null,{"className":"foot-cols","children":[["$","p",null,{"children":"New builds, renovations and insurance repairs."}],["$","ul",null,{"children":[["$","li",null,{"children":["$","$L8",null,{"href":"/services","children":"Services"}]}],["$","li",null,{"children":["$","$L8",null,{"href":"/insurance-repairs","children":"Insurance repairs"}]}],["$","li",null,{"children":["$","$L8",null,{"href":"/projects","children":"Projects"}]}]]}],["$","ul",null,{"children":[["$","li",null,{"children":["$","$L8",null,{"href":"/about","children":"About"}]}],["$","li",null,{"children":["$","$L8",null,{"href":"/contact","children":"Contact"}]}]]}],["$","ul",null,{"children":[["$","li",null,{"children":["$","a",null,{"href":"tel:0837627112","children":"083 762 7112"}]}],["$","li",null,{"children":["$","a",null,{"href":"mailto:enquiries@mishackconstruction.co.za","children":"enquiries@mishackconstruction.co.za"}]}]]}]]}]]}]}],["$","a",null,{"className":"wa","href":"https://wa.me/27837627112?text=Hello%20Mishack%2C%20I'd%20like%20some%20help%20with%20a%20building%20job.","children":"WhatsApp us"}],["$","$2",null,{"children":["$","$L9",null,{}]}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#121417"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact | Mishack Construction Projects"}],["$","meta","1",{"name":"description","content":"Get a quote from Mishack Construction Projects."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/mishack/steel/icon.svg?icon.1-vkelzai659z.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$b"}},"u":"$@1d","b":"uQitCNpSAQO0LVQL3kP4c"}
+1e:I[97367,["$3"],"OutletBoundary"]
+12:["$","div",null,{"children":[["$","dt",null,{"children":"Quotes"}],["$","dd",null,{"children":["$","a",null,{"href":"mailto:quotes@mishackconstruction.co.za","children":"quotes@mishackconstruction.co.za"}]}]]}]
+13:["$","div",null,{"children":[["$","dt",null,{"children":"Where we work"}],["$","dd",null,{"children":"All of South Africa"}]]}]
+14:["$","script","script-0",{"src":"/mishack/steel/_next/static/chunks/2-33wu4-r5hpu.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+b:300
+1f:null
+1d:true
+b:C
+d:"$undefined"
+a:"$undefined"
+1c:"$undefined"
+16:"$undefined"
